@@ -9,7 +9,7 @@
   design deficiencies, proposing CRC cards, and
   drafting the design justification.
 
-- Conversation URL: INSERT_SHARED_CHAT_URL_HERE
+- Conversation URL: https://chatgpt.com/share/6b174441-6994-83ea-95c0-8aadb77a0836
 
 ## Internet Resources
 
