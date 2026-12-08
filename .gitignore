@@ -2,3 +2,7 @@
 # Java compiled files
 *.class
 .DS_Store
+
+# Local dependencies and build output
+lib/
+build/
