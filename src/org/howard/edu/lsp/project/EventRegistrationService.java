@@ -36,9 +36,32 @@ public class EventRegistrationService {
      * @throws DuplicateIdException if the event ID already exists
      * @throws InvalidOperationException if event details are invalid
      */
-    public Event createEvent(String eventId, String name,
+
+    /**
+     * Creates and stores a new university event.
+     * Only authorized administrators may create events.
+     *
+     * @param role the trusted role of the requesting user
+     * @param eventId the unique event identifier
+     * @param name the event name
+     * @param description the event description
+     * @param location the event location
+     * @param dateTime the scheduled date and time
+     * @param capacity the maximum attendee capacity
+     * @return the newly created event
+     * @throws UnauthorizedAccessException if the user is unauthorized
+     * @throws DuplicateIdException if the event ID already exists
+     * @throws InvalidOperationException if event details are invalid
+     */
+    public Event createEvent(UserRole role,
+                             String eventId, String name,
                              String description, String location,
                              LocalDateTime dateTime, int capacity) {
+
+        if (role != UserRole.ADMIN) {
+            throw new UnauthorizedAccessException(
+                    "Only administrators can create events.");
+        }
 
         validateRequiredText(eventId, "Event ID");
         validateEventDetails(name, description, location,
@@ -56,6 +79,7 @@ public class EventRegistrationService {
 
         return event;
     }
+
 
     /**
      * Retrieves an event using its unique identifier.

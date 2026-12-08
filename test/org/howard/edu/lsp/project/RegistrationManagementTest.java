@@ -29,7 +29,7 @@ public class RegistrationManagementTest {
         service = new EventRegistrationService();
         futureDate = LocalDateTime.now().plusDays(10);
 
-        service.createEvent(
+        service.createEvent(UserRole.ADMIN, 
                 "E001",
                 "Career Fair",
                 "University networking event",
@@ -37,7 +37,7 @@ public class RegistrationManagementTest {
                 futureDate,
                 2);
 
-        service.createEvent(
+        service.createEvent(UserRole.ADMIN, 
                 "E002",
                 "Research Symposium",
                 "Student research presentations",
@@ -225,7 +225,7 @@ public class RegistrationManagementTest {
     @Test
     public void testZeroCapacityRegistration() {
 
-        service.createEvent(
+        service.createEvent(UserRole.ADMIN, 
                 "E003",
                 "Restricted Event",
                 "Event with no available capacity",

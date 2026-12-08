@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.howard.edu.lsp.project.EventRegistrationService;
+import org.howard.edu.lsp.project.EventStatus;
+import org.howard.edu.lsp.project.UserRole;
 import org.howard.edu.lsp.project.exceptions.*;
 
 /**
@@ -33,7 +36,7 @@ public class EventManagementTest {
      * @return the sample event
      */
     private Event createSampleEvent() {
-        return service.createEvent(
+        return service.createEvent(UserRole.ADMIN, 
                 "E001",
                 "Career Fair",
                 "University career networking event",
@@ -77,7 +80,7 @@ public class EventManagementTest {
         Event original = createSampleEvent();
 
         assertThrows(DuplicateIdException.class, () ->
-                service.createEvent(
+                service.createEvent(UserRole.ADMIN, 
                         "E001",
                         "Another Event",
                         "Another description",
@@ -132,7 +135,7 @@ public class EventManagementTest {
      */
     @Test
     public void testUpdateEventAfterDate() {
-        Event event = service.createEvent(
+        Event event = service.createEvent(UserRole.ADMIN, 
                 "E002",
                 "Past Event",
                 "An event that already occurred",
@@ -233,7 +236,7 @@ public class EventManagementTest {
     @Test
     public void testNegativeCapacity() {
         assertThrows(InvalidOperationException.class, () ->
-                service.createEvent(
+                service.createEvent(UserRole.ADMIN, 
                         "E001",
                         "Career Fair",
                         "Description",
@@ -247,7 +250,7 @@ public class EventManagementTest {
      */
     @Test
     public void testZeroCapacity() {
-        Event event = service.createEvent(
+        Event event = service.createEvent(UserRole.ADMIN, 
                 "E001",
                 "Career Fair",
                 "Description",
@@ -264,7 +267,7 @@ public class EventManagementTest {
     @Test
     public void testEmptyEventId() {
         assertThrows(InvalidOperationException.class, () ->
-                service.createEvent(
+                service.createEvent(UserRole.ADMIN, 
                         "",
                         "Career Fair",
                         "Description",
@@ -279,7 +282,7 @@ public class EventManagementTest {
     @Test
     public void testEmptyEventName() {
         assertThrows(InvalidOperationException.class, () ->
-                service.createEvent(
+                service.createEvent(UserRole.ADMIN, 
                         "E001",
                         "",
                         "Description",
@@ -294,7 +297,7 @@ public class EventManagementTest {
     @Test
     public void testNullEventDate() {
         assertThrows(InvalidOperationException.class, () ->
-                service.createEvent(
+                service.createEvent(UserRole.ADMIN, 
                         "E001",
                         "Career Fair",
                         "Description",
@@ -322,4 +325,69 @@ public class EventManagementTest {
         assertEquals("Career Fair", event.getName());
         assertEquals(50, event.getCapacity());
     }
+
+
+
+
+
+    /**
+     * Verifies that administrators can create events.
+     */
+    @Test
+    public void testAuthorizedEventCreation() {
+
+        Event event = service.createEvent(
+                UserRole.ADMIN,
+                "E010",
+                "Authorized Event",
+                "Test description",
+                "Blackburn Center",
+                futureDate,
+                50);
+
+        assertNotNull(event);
+        assertEquals("E010", event.getEventId());
+        assertEquals(EventStatus.OPEN, event.getStatus());
+    }
+
+    /**
+     * Verifies that regular attendees cannot create events.
+     */
+    @Test
+    public void testUnauthorizedEventCreation() {
+
+        assertThrows(UnauthorizedAccessException.class, () ->
+                service.createEvent(
+                        UserRole.ATTENDEE,
+                        "E010",
+                        "Unauthorized Event",
+                        "Test description",
+                        "Blackburn Center",
+                        futureDate,
+                        50));
+
+        assertThrows(EntityNotFoundException.class, () ->
+                service.getEvent("E010"));
+    }
+
+    /**
+     * Verifies that a missing user role is denied access.
+     */
+    @Test
+    public void testNullRoleEventCreation() {
+
+        assertThrows(UnauthorizedAccessException.class, () ->
+                service.createEvent(
+                        null,
+                        "E010",
+                        "Unauthorized Event",
+                        "Test description",
+                        "Blackburn Center",
+                        futureDate,
+                        50));
+
+        assertThrows(EntityNotFoundException.class, () ->
+                service.getEvent("E010"));
+    }
+
 }
