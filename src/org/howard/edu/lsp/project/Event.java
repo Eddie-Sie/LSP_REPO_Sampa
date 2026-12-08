@@ -9,12 +9,19 @@ import java.time.LocalDateTime;
  */
 public class Event {
 
+    /** Unique identifier of the event. */
     private final String eventId;
+    /** Name of the event. */
     private String name;
+    /** Description of the event. */
     private String description;
+    /** Location where the event takes place. */
     private String location;
+    /** Scheduled date and time of the event. */
     private LocalDateTime dateTime;
+    /** Maximum number of attendees allowed. */
     private int capacity;
+    /** Current status of the event. */
     private EventStatus status;
 
     /**

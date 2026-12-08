@@ -9,10 +9,15 @@ import java.time.LocalDateTime;
  */
 public class Registration {
 
+    /** Unique identifier of the registration. */
     private final String registrationId;
+    /** Attendee associated with the registration. */
     private final Attendee attendee;
+    /** Event associated with the registration. */
     private final Event event;
+    /** Date and time when registration occurred. */
     private final LocalDateTime timestamp;
+    /** Current status of the registration. */
     private RegistrationStatus status;
 
     /**

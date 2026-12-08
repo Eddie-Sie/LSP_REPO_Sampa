@@ -6,10 +6,18 @@ package org.howard.edu.lsp.project;
  */
 public class Attendee {
 
+    /** Unique identifier of the attendee. */
     private final String attendeeId;
+
+    /** First name of the attendee. */
     private final String firstName;
+
+    /** Last name of the attendee. */
     private final String lastName;
+
+    /** Email address of the attendee. */
     private final String email;
+
 
     /**
      * Creates a new attendee.

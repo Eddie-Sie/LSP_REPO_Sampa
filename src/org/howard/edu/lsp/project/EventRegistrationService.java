@@ -16,10 +16,20 @@ import org.howard.edu.lsp.project.exceptions.*;
  */
 public class EventRegistrationService {
 
+    /**
+     * Creates an event registration service with empty storage.
+     */
+    public EventRegistrationService() {
+    }
+
+
+    /** Stores events by their unique identifiers. */
     private final Map<String, Event> events = new HashMap<>();
 
+    /** Stores attendees by their unique identifiers. */
     private final Map<String, Attendee> attendees = new HashMap<>();
 
+    /** Stores registrations by their unique identifiers. */
     private final Map<String, Registration> registrations =
             new HashMap<>();
 
